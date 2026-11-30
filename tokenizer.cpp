@@ -3,20 +3,19 @@
 #include<assert.h>
 #include<stack>
 
-const std::string keywords[] = {"int", "double", "float", "char", "if", "for", "while"};
+const std::string keywords[] = {"int", "double", "float", "char", "if", "for", "while", "nadia", "hernandez","galindo"};
 const std::string operations[] = {"+", "-", "*", "/", "&", "&&", "||", "|", "%", "++", "--"};
 
 enum Type {
 	ERR = -1,
-	KEY,
-	ID,
-	NUM,
-	STR,
-	OP,
+	KEY = 1,
+	ID = 2,
+	NUM = 3,
+	STR = 4,
+	OP = 5,
 };
 
 class Token{
-private:
 public:
 	
 	Token* next;
@@ -164,18 +163,21 @@ public:
 	//TODO
 	bool is_identifier(std::string src) {
 		
-		return false;
+		if(src[0] != 95 || !isalpha(src[0])) return false;
+
+		for(int i = 1; i < src.length(); i++) {
+			if(src[i] != 95 || !isdigit(src[i]) || !isalpha(src[i])) return false;
+		}
+		return true;
 	}
 
 	bool is_number(std::string src) {
 		for(char c : src) {
-
 			if(!isdigit(c)) return false;
 		}
 		return true;
 	}
 	 
-
 	//TODO(long term): fix this garbage function is soooo fkng ugly
 	bool is_string(std::string src) {
 		if(src[0] != 39) return false;
@@ -222,7 +224,9 @@ public:
 
 int main () {
 	Tokenizer* s = new Tokenizer;
-	Token* test = s->tokenize_word("'int'");
+	
+	Token* test = s->tokenize_word("nadia1_2");
 	test->print_token();
 	return 0;
 }
+
