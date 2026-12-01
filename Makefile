@@ -10,7 +10,7 @@ $(BIN): $(OBJ)
 	$(CC) $(OBJ) -o $(BIN) 
 
 $(OBJ): $(SRC)
-	$(CC) -c $(SRC)
+	$(CC) -g -c $(SRC)
 
 clear:
 	rm $(OBJ) $(BIN)

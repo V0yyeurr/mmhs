@@ -163,10 +163,9 @@ public:
 	//TODO
 	bool is_identifier(std::string src) {
 		
-		if(src[0] != 95 || !isalpha(src[0])) return false;
-
+		if(src[0] != 95 && !isalpha(src[0])) return false;
 		for(int i = 1; i < src.length(); i++) {
-			if(src[i] != 95 || !isdigit(src[i]) || !isalpha(src[i])) return false;
+			if(src[i] != 95 && !isdigit(src[i]) && !isalpha(src[i])) return false;
 		}
 		return true;
 	}
@@ -224,9 +223,7 @@ public:
 
 int main () {
 	Tokenizer* s = new Tokenizer;
-	
 	Token* test = s->tokenize_word("nadia1_2");
 	test->print_token();
 	return 0;
 }
-
