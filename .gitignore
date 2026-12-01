@@ -1,6 +1,3 @@
-*
-!src
-!Makefile
-!README.md
-!.gitignore
+.gdb_history
+TAGS
 bin/*
