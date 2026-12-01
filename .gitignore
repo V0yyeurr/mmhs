@@ -1,5 +1,6 @@
 *
-!tokenizer.cpp
+!src
 !Makefile
 !README.md
 !.gitignore
+bin/*
