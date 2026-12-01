@@ -1,6 +1,6 @@
 #include<iostream>
 #include<string>
-#include<assert.h>
+#include<cassert>
 #include<stack>
 
 const std::string keywords[] = {"int", "double", "float", "char", "if", "for", "while", "nadia", "hernandez","galindo"};
@@ -8,8 +8,8 @@ const std::string operations[] = {"+", "-", "*", "/", "&", "&&", "||", "|", "%",
 
 enum Type {
 	ERR,
-	KEY = 1,
-	ID = 3,
+	KEY,
+	ID,
 	NUM,
 	STR,
 	OP
@@ -220,11 +220,17 @@ public:
 		}
 		return create_token(src, ERR);
 	}
+
+	//TODO
+	Stack* tokenize(std::string src) {
+		assert(0 && "not implemented yet");
+	}
+
 };
 
 int main () {
 	Tokenizer* s = new Tokenizer;
-	Token* test = s->tokenize_word("hernandez");
+	Token* test = s->tokenize_word("nadia");
 	test->print_token();
 	return 0;
 }
