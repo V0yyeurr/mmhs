@@ -8,12 +8,12 @@ const std::string keywords[] = {"int", "double", "float", "char", "if", "for", "
 const std::string operations[] = {"+", "-", "*", "/", "&", "&&", "||", "|", "%", "++", "--"};
 
 enum Type {
-	ERR,
-	KEY,
-	ID,
-	NUM,
-	STR,
-	OP
+	ERR = -1,
+	KEY = 1,
+	ID = 2,
+	NUM = 3,
+	STR = 4,
+	OP = 5
 };
 
 class Token{
@@ -221,17 +221,30 @@ public:
 		return create_token(src, ERR);
 	}
 
-	//TODO
-	Stack* tokenize(FILE*file) {
-		Stack* stack = new Stack; 
-		
-		return stack;
+	//TODO(long term): fix this garbage function is soooo fkng ugly
+	Stack* tokenize(std::string src) {
+		std::string aux; 
+		for(char c : src) {
+			if(c == ' ' || c == '\0' || c == EOF) {
+				Token* new_token = tokenize_word(aux);
+				push(new_token);
+				aux.clear();
+				continue;
+			}
+			aux += c;
+		}
+		Token* new_token = tokenize_word(aux);
+		push(new_token);
+		aux.clear();		
+		return nullptr;
 	}
+	
 };
 
 int main () {
 	Tokenizer* s = new Tokenizer;
-	FILE* file;
-	s->tokenize(file);
+	std::string test = "nadia int + te amo";
+	s->tokenize(test);
+	s->tokens->print_stack();
 	return 0;
 }
