@@ -1,7 +1,7 @@
 CC  = g++
 SRC = src/tokenizer.cpp
 OBJ = bin/tokenizer.o
-BIN = bin/tokenizer
+BIN = tokenizer
 DIR = bin
 
 run: $(BIN)

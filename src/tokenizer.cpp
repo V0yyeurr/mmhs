@@ -1,4 +1,5 @@
 #include<iostream>
+#include<fstream>
 #include<string>
 #include<cassert>
 #include<stack>
@@ -69,6 +70,7 @@ public:
 	}
 };
 
+
 class Stack {
 private:
 	Token* head;
@@ -108,7 +110,7 @@ public:
 	void set_head(Token* head) {
 		this->head = head;
 	}
-
+	
 	void set_tail(Token* tail) {
 		this->tail = tail;
 	}
@@ -161,9 +163,7 @@ public:
 		return false;
 	}
 	
-	//TODO
 	bool is_identifier(std::string src) {
-		
 		if(src[0] != 95 && !isalpha(src[0])) return false;
 		for(int i = 1; i < src.length(); i++) {
 			if(src[i] != 95 && !isdigit(src[i]) && !isalpha(src[i])) return false;
@@ -222,15 +222,16 @@ public:
 	}
 
 	//TODO
-	Stack* tokenize(std::string src) {
-		assert(0 && "not implemented yet");
+	Stack* tokenize(FILE*file) {
+		Stack* stack = new Stack; 
+		
+		return stack;
 	}
-
 };
 
 int main () {
 	Tokenizer* s = new Tokenizer;
-	Token* test = s->tokenize_word("nadia");
-	test->print_token();
+	FILE* file;
+	s->tokenize(file);
 	return 0;
 }
