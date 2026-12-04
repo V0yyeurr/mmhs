@@ -17,11 +17,13 @@ enum Type {
 };
 
 class Token{
-public:
-	
+
+private:
 	Token* next;
 	std::string content;
 	Type type;
+
+public:
 	
 	Token() {
 		next = nullptr;
@@ -65,6 +67,7 @@ public:
 		this->content = content;
 	}
 	
+	//debug
 	void print_token() {
 		std::cout << "content: " << content << "\ntype: " << type << "\nnext: " << next << "\n";
 	}
@@ -75,6 +78,7 @@ class Stack {
 private:
 	Token* head;
 	Token* tail;
+
 public:
 	Stack() {
 		head = nullptr;
@@ -124,7 +128,6 @@ public:
 			aux = aux->get_next();
 		}
 	}
-
 };
 
 class Tokenizer {
@@ -142,7 +145,6 @@ public:
 	
 	Token* pop() {
 		return tokens->pop_token();
-		
 	}
 
 	Token* create_token(std::string content, Type type) {
@@ -154,47 +156,46 @@ public:
 	void print_tokens() {
 		tokens->print_stack();
 	}
-
-	bool is_keyword(std::string src) {
-		for(int i = 0; i < sizeof(keywords) / sizeof(keywords[0]); i++){
-			if(src == keywords[i]) return true; 
-		}
-		return false;
-	}
 	
-	bool is_identifier(std::string src) {
-		if(src[0] != 95 && !isalpha(src[0])) return false;
-		for(int i = 1; i < src.length(); i++) {
-			if(src[i] != 95 && !isdigit(src[i]) && !isalpha(src[i])) return false;
-		}
-		return true;
-	}
-
-	bool is_number(std::string src) {
-		for(char c : src) {
-			if(!isdigit(c)) return false;
-		}
-		return true;
-	}
-	 
-	//TODO(long term): fix this garbage function is soooo fkng ugly
-	bool is_string(std::string src) {
-		if(src[0] != 39) return false;
-		int counter = 0;
-		std::stack<char> stack;
-		for(char c : src){
-			if(c == 39 && stack.empty()){
-				stack.push(c);
-			}else if(c == 39 && !stack.empty()){
-				counter++;
-				stack.pop();
+	Token* tokenize(std::string src) {
+		if(src.empty()) return create_token(src, ERR);
+		if(isalpha(src.front()) || src.front() == '_') {
+			if(is_keyword(src)) {
+				return create_token(src, KEY);		
+			}else{
+				return create_token(src, ID);
+			}
+		}else {
+			if(src.front() == 39){
+				if(src.back() == 39)
+					return create_token(src, STR);
+			}else if(is_number(src)) {
+				return create_token(src, NUM);
+			}
+			else if(is_operation(src)) {
+				return create_token(src, NUM);
 			}
 		}
-		if(stack.empty() && counter == 1){
-			return true;
-		}else {
-			return false;			
+		return create_token(src, ERR);
+	}
+
+	//recorre la cadena y busca espacios para tokenizar pero si encuentra una comilla todo lo consiguiente es valido a menos que la comilla no este bien formateada
+	Stack* tokenize_test(std::string src) {
+		for(char c: src) {
+			if(c == 39) {
+				
+			}
 		}
+		return nullptr;
+	}
+	
+private:
+
+	bool is_keyword(std::string src) {
+		for(int i = 0; i < sizeof(keywords)/sizeof(keywords[0]); i++) {
+			if(src == keywords[i]) return true;
+		}
+		return false;
 	}
 	
 	bool is_operation(std::string src) {
@@ -204,48 +205,17 @@ public:
 		return false;
 	}
 	
-	Token* tokenize_word(std::string src) {
-		if(is_keyword(src)) {
-			return create_token(src, KEY);
-		}else if(is_operation(src)) {
-			return create_token(src, OP);
-		}else if(is_string(src)) {
-			return create_token(src, STR);
-		}else if(is_number(src)) {
-			return create_token(src, NUM);
-		}else if(is_identifier(src)) {
-			return create_token(src, ID);
+	bool is_number(std::string src) {
+		for(char c: src) {
+			if(!isdigit(c)) return false;
 		}
-		return create_token(src, ERR);
-	}
-
-	//TODO(long term): fix this garbage function is soooo fkng ugly
-	//Bug: tokenize string fail because the backspace detection refactorize implementation
-	void tokenize_string(std::string src) {
-		std::string aux; 
-		for(char c : src) {
-			else if(c == ' ' || c == '\0' || c == EOF) {
-				Token* new_token = tokenize_word(aux);
-				push(new_token);
-				aux.clear();
-				continue;
-			}
-			aux += c;
-		}
-		Token* new_token = tokenize_word(aux);
-		push(new_token);
-		aux.clear();		
-	}
-
-	Stack* tokenize() {
-		assert(0 && "not implemented yet");
+		return true;
 	}
 };
 
 int main () {
 	Tokenizer* s = new Tokenizer;
-	std::string test = "int float while 3asdgfd _asdfadf 'hola como estas?' ???";
-	s->tokenize_string(test);
-	s->tokens->print_stack();
+	std::string test = "int";
+	s->tokenize(test)->print_token();
 	return 0;
 }
