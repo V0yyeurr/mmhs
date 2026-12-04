@@ -158,7 +158,6 @@ public:
 	bool is_keyword(std::string src) {
 		for(int i = 0; i < sizeof(keywords) / sizeof(keywords[0]); i++){
 			if(src == keywords[i]) return true; 
-			
 		}
 		return false;
 	}
@@ -184,7 +183,6 @@ public:
 		int counter = 0;
 		std::stack<char> stack;
 		for(char c : src){
-
 			if(c == 39 && stack.empty()){
 				stack.push(c);
 			}else if(c == 39 && !stack.empty()){
@@ -222,10 +220,11 @@ public:
 	}
 
 	//TODO(long term): fix this garbage function is soooo fkng ugly
-	Stack* tokenize(std::string src) {
+	//Bug: tokenize string fail because the backspace detection refactorize implementation
+	void tokenize_string(std::string src) {
 		std::string aux; 
 		for(char c : src) {
-			if(c == ' ' || c == '\0' || c == EOF) {
+			else if(c == ' ' || c == '\0' || c == EOF) {
 				Token* new_token = tokenize_word(aux);
 				push(new_token);
 				aux.clear();
@@ -236,15 +235,17 @@ public:
 		Token* new_token = tokenize_word(aux);
 		push(new_token);
 		aux.clear();		
-		return nullptr;
 	}
-	
+
+	Stack* tokenize() {
+		assert(0 && "not implemented yet");
+	}
 };
 
 int main () {
 	Tokenizer* s = new Tokenizer;
-	std::string test = "nadia int + te amo";
-	s->tokenize(test);
+	std::string test = "int float while 3asdgfd _asdfadf 'hola como estas?' ???";
+	s->tokenize_string(test);
 	s->tokens->print_stack();
 	return 0;
 }
