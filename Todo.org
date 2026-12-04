@@ -1,0 +1,4 @@
+* MSSH Compiler todo list
+** Tokenizer
+*** TODO Fix tokenize strings bad implementation
+*** TODO Add reading string from files
