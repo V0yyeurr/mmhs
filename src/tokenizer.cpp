@@ -157,12 +157,17 @@ public:
 		tokens->print_stack();
 	}
 	
+	//todo
 	Token* tokenize(std::string src) {
 		if(src.empty()) return create_token(src, ERR);
 		if(isalpha(src.front()) || src.front() == '_') {
 			if(is_keyword(src)) {
-				return create_token(src, KEY);		
+				return create_token(src, KEY);
 			}else{
+				//reglas para que un token pueda ser ID
+				//tiene que no puede tener espacios
+				//debe iniciar con alfa o con _
+				//puede tener numeros y _ 
 				return create_token(src, ID);
 			}
 		}else {
@@ -178,8 +183,8 @@ public:
 		}
 		return create_token(src, ERR);
 	}
-
-	//recorre la cadena y busca espacios para tokenizar pero si encuentra una comilla todo lo consiguiente es valido a menos que la comilla no este bien formateada
+	
+	//recorre la cadena y busca espacios para tokenizar pero si encuentra una comilla todo lo uiente es valido a menos que la comilla no este bien formateada
 	Stack* tokenize_test(std::string src) {
 		for(char c: src) {
 			if(c == 39) {
@@ -215,7 +220,8 @@ private:
 
 int main () {
 	Tokenizer* s = new Tokenizer;
-	std::string test = "int";
+	std::string test = "floatt";
 	s->tokenize(test)->print_token();
 	return 0;
 }
+
