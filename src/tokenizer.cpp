@@ -125,19 +125,25 @@ public:
 		while(aux != nullptr) {
 			std::cout << "current: " << aux << "\n";
 			aux->print_token();
+			std::cout << "\n";
 			aux = aux->get_next();
 		}
+
 	}
 };
 
 class Tokenizer {
 public:
-	Stack* tokens;
+	
 	
 	Tokenizer() {
 		tokens = new Stack;
 	}
 	
+	Stack* get_tokens() {
+		return this->tokens;
+	}
+
 	void push(Token* t) {
 		if(!t) return;
 		tokens->push_token(t);
@@ -157,45 +163,26 @@ public:
 		tokens->print_stack();
 	}
 	
-	//todo
-	Token* tokenize(std::string src) {
-		if(src.empty()) return create_token(src, ERR);
-		if(isalpha(src.front()) || src.front() == '_') {
-			if(is_keyword(src)) {
-				return create_token(src, KEY);
-			}else{
-				// condiciones
-				for(int i = 0; i < src.length(); i++) {
-					if(src[i] == ' ') return create_token(src, ERR);
-					if(i > 0 && src[i] != '_' && !isalpha(src[i]) && !isdigit(src[i])) return create_token(src, ERR);
-				}
-				return create_token(src, ID);
+	//TODO
+	Stack* tokenize_next(std::string src) {
+		std::string aux;
+		for(int i = 0; i < src.length(); i++) {
+			if(src[i] == ' ') {
+				Token* new_token = tokenize(aux);
+				push(new_token);
+				aux.clear();
+				continue;
+			}if(src[i] == 39) {
+				assert(0 && "imdying");
 			}
-		}else {
-			if(src.front() == 39){
-				if(src.back() == 39)
-					return create_token(src, STR);
-			}else if(is_number(src)) {
-				return create_token(src, NUM);
-			}
-			else if(is_operation(src)) {
-				return create_token(src, NUM);
-			}
+			aux += src[i];
 		}
-		return create_token(src, ERR);
-	}
-	
-	//recorre la cadena y busca espacios para tokenizar pero si encuentra una comilla todo lo uiente es valido a menos que la comilla no este bien formateada
-	Stack* tokenize_test(std::string src) {
-		for(char c: src) {
-			if(c == 39) {
-
-			}
-		}
-		return nullptr;
+		return get_tokens();
 	}
 	
 private:
+
+	Stack* tokens;
 
 	bool is_keyword(std::string src) {
 		for(int i = 0; i < sizeof(keywords)/sizeof(keywords[0]); i++) {
@@ -217,11 +204,41 @@ private:
 		}
 		return true;
 	}
+
+	Token* tokenize(std::string src) {
+		if(src.empty()) return create_token(src, ERR);
+		if(isalpha(src.front()) || src.front() == '_') {
+			if(is_keyword(src)) {
+				return create_token(src, KEY);
+			}else{
+				for(int i = 0; i < src.length(); i++) {
+					if(src[i] == ' ') return create_token(src, ERR);
+					if(
+					   i > 0 && src[i] != '_' && !isalpha(src[i]) &&
+					   !isdigit(src[i])
+					  ) return create_token(src, ERR);
+				}
+				return create_token(src, ID);
+			}
+		}else {
+			// if(src.front() == 39){
+			// 	if(src.back() == 39)
+			// 		return create_token(src, STR);
+			if(is_number(src)) {
+				return create_token(src, NUM);
+			}
+			else if(is_operation(src)) {
+				return create_token(src, NUM);
+			}
+		}
+		return create_token(src, ERR);
+	}
 };
 
 int main () {
 	Tokenizer* s = new Tokenizer;
-	std::string test = "&hola";
-	s->tokenize(test)->print_token();
+	std::string test = "'sabes que te amo?'";
+	Stack* c = s->tokenize_next(test);
+	c->print_stack();
 	return 0;
 }
