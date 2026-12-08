@@ -164,10 +164,11 @@ public:
 			if(is_keyword(src)) {
 				return create_token(src, KEY);
 			}else{
-				//reglas para que un token pueda ser ID
-				//tiene que no puede tener espacios
-				//debe iniciar con alfa o con _
-				//puede tener numeros y _ 
+				// condiciones
+				for(int i = 0; i < src.length(); i++) {
+					if(src[i] == ' ') return create_token(src, ERR);
+					if(i > 0 && src[i] != '_' && !isalpha(src[i]) && !isdigit(src[i])) return create_token(src, ERR);
+				}
 				return create_token(src, ID);
 			}
 		}else {
@@ -188,7 +189,7 @@ public:
 	Stack* tokenize_test(std::string src) {
 		for(char c: src) {
 			if(c == 39) {
-				
+
 			}
 		}
 		return nullptr;
@@ -220,8 +221,7 @@ private:
 
 int main () {
 	Tokenizer* s = new Tokenizer;
-	std::string test = "floatt";
+	std::string test = "&hola";
 	s->tokenize(test)->print_token();
 	return 0;
 }
-
